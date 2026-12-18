@@ -5,10 +5,15 @@ namespace MVC_ASS2.Contexts
 {
     public class GymDbContext:DbContext
     {
-        override protected void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public GymDbContext(DbContextOptions<GymDbContext> options) : base(options)
         {
-            optionsBuilder.UseSqlServer("Server=.;Database=GymDb;Trusted_Connection=True;TrustServerCertificate=True");
+            
         }
+
+        //override protected void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+        //    optionsBuilder.UseSqlServer("Server=.;Database=GymDb;Trusted_Connection=True;TrustServerCertificate=True");
+        //}
         override protected void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(GymDbContext).Assembly);
@@ -18,7 +23,7 @@ namespace MVC_ASS2.Contexts
 
        public DbSet<Membership> Memberships { get; set; }
   
-       public DbSet<Plan> Plans { get; set; }
+       public DbSet<Plan> Plan { get; set; }
    
        public DbSet<Session> Sessions { get; set; }
     }
